@@ -108,6 +108,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pill:hover { background: rgba(163,35,28,.08); }
 .pill.on { background: var(--rubric); color: #f7efdd; }
 
+/* quiet, borderless page buttons */
+.ghostbtn {
+  background: none; border: 0; padding: .2em .3em;
+  color: var(--rubric); opacity: .38;
+  font-size: calc(var(--u)*1.9); font-style: italic;
+  transition: opacity .2s, transform .2s, color .2s, filter .2s;
+}
+.ghostbtn:hover, .ghostbtn:focus-visible { opacity: 1; outline: 0; }
+.ghostbtn.claude { color: #d97757; line-height: 0; }
+.ghostbtn.claude svg { width: calc(var(--u)*3.4); height: calc(var(--u)*3.4); }
+.ghostbtn.claude:hover { transform: rotate(20deg) scale(1.12); filter: drop-shadow(0 0 6px rgba(217,119,87,.55)); }
+.ghostbtn.share.on { opacity: .9; }
+
 /* frontispiece & index */
 .front { align-items: center; justify-content: center; text-align: center; }
 .front .cross { font-size: calc(var(--u)*7); color: var(--rubric); line-height: 1; }

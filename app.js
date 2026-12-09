@@ -94,9 +94,10 @@ function fillLeft(page, s) {
   ta.addEventListener("input", () => { e.text = ta.value; save(); });
   page.append(ta, accentBar());
   const foot = el("div", "foot");
-  const copy = el("button", "pill", "Copia per Claude"); copy.title = "Copy this entry to paste into Claude for corrections";
+  const copy = el("button", "ghostbtn claude", SPARK); copy.title = "Copia per Claude: copy this page to paste into Claude for corrections";
+  copy.setAttribute("aria-label", "Copia per Claude");
   copy.onclick = () => copyForClaude(e);
-  const share = el("button", "pill" + (e.shared ? " on" : ""), e.shared ? "✠ Condivisa" : "Condividi");
+  const share = el("button", "ghostbtn share" + (e.shared ? " on" : ""), e.shared ? "✠ Condivisa" : "Condividi");
   share.title = "Mark this page to include in your public shared notes";
   share.onclick = () => { e.shared = !e.shared; saveNow(); share.classList.toggle("on", e.shared); share.textContent = e.shared ? "✠ Condivisa" : "Condividi"; toast(e.shared ? "Pagina condivisa (will be shared)" : "Pagina privata (private)"); };
   foot.append(copy, el("span", "folio", roman(2 * s - 1)), share);
@@ -132,6 +133,17 @@ function fillRight(page, s) {
   const foot = el("div", "foot"); foot.append(el("span"), el("span", "folio", roman(2 * s)), el("span"));
   page.append(foot);
 }
+
+/* Claude-style spark: rays of uneven length around a centre */
+const SPARK = (() => {
+  const L = [10, 7.5, 9.5, 8, 10, 7, 9.5, 8.5, 10, 7.5, 9, 8];
+  const rays = L.map((len, i) => {
+    const a = (i * 30 + (i % 2 ? 6 : -4)) * Math.PI / 180, r0 = 1.6;
+    const p = (r) => `${(12 + Math.cos(a) * r).toFixed(2)} ${(12 + Math.sin(a) * r).toFixed(2)}`;
+    return `<path d="M${p(r0)}L${p(len)}"/>`;
+  }).join("");
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${rays}</svg>`;
+})();
 
 /* ===== accent keys (like Duolingo) ===== */
 const ACCENTS = ["à","á","è","é","ì","í","ò","ó","ù","ú"];
