@@ -2,7 +2,7 @@
 
 A small Catholic reflection journal for learning Italian. It looks like an old missal on a monastery desk. You write a few sentences each day, paste in corrections, and turn the pages.
 
-**Open it:** https://sbnnzz.github.io/liber-meditationum/
+**Open it:** https://sabianmorapanjaitan.github.io/liber-meditationum/
 In Edge or Chrome, choose **Install app** in the address bar to give it its own window and icon. On a phone, use **Add to Home screen**.
 
 ## How it works
