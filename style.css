@@ -85,6 +85,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background-attachment: local;
   padding: 0 .1em;
 }
+.write { scrollbar-width: none; -ms-overflow-style: none; }
+.write::-webkit-scrollbar { display: none; }
 .write::placeholder { color: rgba(90,75,60,.45); }
 .write.corr { color: #3b1512; }
 .write.vocab { flex: .6; }

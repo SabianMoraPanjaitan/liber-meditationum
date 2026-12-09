@@ -1,7 +1,7 @@
 // Offline support: app files are cached on install; Google Fonts are cached the first time they load.
-const CACHE = "liber-v6";
+const CACHE = "liber-v7";
 const SHELL = [
-  "./", "index.html", "style.css?v=6", "app.js?v=6", "manifest.json", "assets/favicon.ico",
+  "./", "index.html", "style.css?v=7", "app.js?v=7", "manifest.json", "assets/favicon.ico",
   "assets/cover.webp", "assets/paper.webp", "assets/desk.webp",
   "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png",
 ];
