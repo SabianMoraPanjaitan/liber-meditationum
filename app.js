@@ -92,7 +92,7 @@ function fillLeft(page, s) {
   page.append(p, el("div", "hint", esc(e.hint)));
   const ta = el("textarea", "write"); ta.placeholder = "Scrivi qui… (write here)"; ta.value = e.text; ta.spellcheck = false;
   ta.addEventListener("input", () => { e.text = ta.value; save(); });
-  page.append(ta, accentBar());
+  page.append(ta, el("span", "folio top", roman(2 * s - 1)));
   const foot = el("div", "foot");
   const copy = el("button", "ghostbtn claude", SPARK); copy.title = "Copia per Claude: copy this page to paste into Claude for corrections";
   copy.setAttribute("aria-label", "Copia per Claude");
@@ -100,7 +100,7 @@ function fillLeft(page, s) {
   const share = el("button", "ghostbtn share" + (e.shared ? " on" : ""), e.shared ? "✠ Condivisa" : "Condividi");
   share.title = "Mark this page to include in your public shared notes";
   share.onclick = () => { e.shared = !e.shared; saveNow(); share.classList.toggle("on", e.shared); share.textContent = e.shared ? "✠ Condivisa" : "Condividi"; toast(e.shared ? "Pagina condivisa (will be shared)" : "Pagina privata (private)"); };
-  foot.append(copy, el("span", "folio", roman(2 * s - 1)), share);
+  foot.append(copy, accentBar(ta), share);
   page.append(foot);
 }
 
@@ -130,8 +130,7 @@ function fillRight(page, s) {
   const v = el("textarea", "write vocab"); v.placeholder = "grazia — grace"; v.value = e.vocab; v.spellcheck = false;
   v.addEventListener("input", () => { e.vocab = v.value; save(); });
   page.append(v);
-  const foot = el("div", "foot"); foot.append(el("span"), el("span", "folio", roman(2 * s)), el("span"));
-  page.append(foot);
+  page.append(el("span", "folio top", roman(2 * s)));
 }
 
 /* Claude-style spark: rays of uneven length around a centre */
@@ -150,7 +149,7 @@ const ACCENTS = ["à","á","è","é","ì","í","ò","ó","ù","ú"];
 let lastField = null, upper = false;
 document.addEventListener("focusin", ev => { if (ev.target.matches?.("textarea.write")) lastField = ev.target; });
 
-function accentBar() {
+function accentBar(own) {
   const bar = el("div", "accents");
   const shift = el("button", "key shift", "↓"); shift.title = "Maiuscole / minuscole (upper / lower case)";
   bar.append(shift);
@@ -161,7 +160,7 @@ function accentBar() {
   bar.addEventListener("click", ev => {
     const b = ev.target.closest("button"); if (!b) return;
     if (b === shift) { upper = !upper; paint(); return; }
-    const ta = lastField && document.body.contains(lastField) ? lastField : bar.previousElementSibling;
+    const ta = lastField && document.body.contains(lastField) ? lastField : own;
     const ch = upper ? b.dataset.ch.toUpperCase() : b.dataset.ch;
     ta.focus();
     ta.setRangeText(ch, ta.selectionStart, ta.selectionEnd, "end");
