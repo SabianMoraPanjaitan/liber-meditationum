@@ -213,8 +213,13 @@ body.is-open .toolbar { opacity: 1; transform: none; pointer-events: auto; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%); }
 
+/* left page belongs under the cover: hide it while the cover swings */
+.page.left { transition: opacity .25s; }
+.book:not(.flat) .page.left { opacity: 0; }
+
 /* ---------- phones: one page at a time ---------- */
 @media (max-width: 820px), (orientation: portrait) {
+  .book:not(.flat) .page.left { opacity: 1; }
   :root { --h: min(78vh, 124vw); }
   .book { width: var(--pw); }
   .book.closed { transform: none; }

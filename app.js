@@ -210,13 +210,14 @@ function openBook(to) {
   cover.classList.remove("gone");
   b.classList.remove("closed"); b.classList.add("open");
   document.body.classList.add("is-open");
-  setTimeout(() => cover.classList.add("gone"), 900);
+  setTimeout(() => { cover.classList.add("gone"); b.classList.add("flat"); }, 900);
 }
 function closeBook() {
   const b = $("#book"), cover = $("#cover");
   saveNow();
+  b.classList.remove("flat");
   cover.classList.remove("gone");
-  requestAnimationFrame(() => { b.classList.remove("open"); b.classList.add("closed", ); b.classList.remove("show-right"); });
+  setTimeout(() => requestAnimationFrame(() => { b.classList.remove("open"); b.classList.add("closed"); b.classList.remove("show-right"); }), 200);
   document.body.classList.remove("is-open");
 }
 
