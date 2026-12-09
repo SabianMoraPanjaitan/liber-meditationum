@@ -217,7 +217,7 @@ function closeBook() {
   saveNow();
   b.classList.remove("flat");
   cover.classList.remove("gone");
-  setTimeout(() => requestAnimationFrame(() => { b.classList.remove("open"); b.classList.add("closed"); b.classList.remove("show-right"); }), 200);
+  setTimeout(() => requestAnimationFrame(() => { b.classList.remove("open"); b.classList.add("closed"); b.classList.remove("show-right"); }), 60);
   document.body.classList.remove("is-open");
 }
 
