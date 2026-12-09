@@ -89,6 +89,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .write.corr { color: #3b1512; }
 .write.vocab { flex: .6; }
 
+.accents { display: flex; flex-wrap: wrap; gap: calc(var(--u)*.7); margin-top: calc(var(--u)*1); }
+.accents .key {
+  min-width: calc(var(--u)*4.4); height: calc(var(--u)*4.4); padding: 0 .3em;
+  font-family: "IM Fell English", Georgia, serif; font-size: calc(var(--u)*2.4); line-height: 1;
+  color: var(--rubric); background: rgba(255,250,238,.55);
+  border: 1px solid rgba(163,35,28,.4); border-bottom-width: 3px; border-radius: calc(var(--u)*1.1);
+}
+.accents .key:hover { background: rgba(163,35,28,.07); }
+.accents .key:active { transform: translateY(2px); border-bottom-width: 1px; }
+.accents .key.on { background: var(--rubric); color: #f7efdd; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 1em; margin-top: calc(var(--u)*1.2); font-size: calc(var(--u)*1.8); color: var(--muted); }
 .folio { font-family: "Cinzel", serif; color: var(--rubric); letter-spacing: .1em; }
 .pill {

@@ -92,7 +92,7 @@ function fillLeft(page, s) {
   page.append(p, el("div", "hint", esc(e.hint)));
   const ta = el("textarea", "write"); ta.placeholder = "Scrivi qui… (write here)"; ta.value = e.text; ta.spellcheck = false;
   ta.addEventListener("input", () => { e.text = ta.value; save(); });
-  page.append(ta);
+  page.append(ta, accentBar());
   const foot = el("div", "foot");
   const copy = el("button", "pill", "Copia per Claude"); copy.title = "Copy this entry to paste into Claude for corrections";
   copy.onclick = () => copyForClaude(e);
@@ -131,6 +131,31 @@ function fillRight(page, s) {
   page.append(v);
   const foot = el("div", "foot"); foot.append(el("span"), el("span", "folio", roman(2 * s)), el("span"));
   page.append(foot);
+}
+
+/* ===== accent keys (like Duolingo) ===== */
+const ACCENTS = ["à","á","è","é","ì","í","ò","ó","ù","ú"];
+let lastField = null, upper = false;
+document.addEventListener("focusin", ev => { if (ev.target.matches?.("textarea.write")) lastField = ev.target; });
+
+function accentBar() {
+  const bar = el("div", "accents");
+  const shift = el("button", "key shift", "↓"); shift.title = "Maiuscole / minuscole (upper / lower case)";
+  bar.append(shift);
+  const keys = ACCENTS.map(ch => { const k = el("button", "key", upper ? ch.toUpperCase() : ch); k.dataset.ch = ch; bar.append(k); return k; });
+  const paint = () => { shift.textContent = upper ? "↑" : "↓"; shift.classList.toggle("on", upper); keys.forEach(k => k.textContent = upper ? k.dataset.ch.toUpperCase() : k.dataset.ch); };
+  paint();
+  bar.addEventListener("mousedown", ev => ev.preventDefault());   // keep the cursor in the text
+  bar.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b === shift) { upper = !upper; paint(); return; }
+    const ta = lastField && document.body.contains(lastField) ? lastField : bar.previousElementSibling;
+    const ch = upper ? b.dataset.ch.toUpperCase() : b.dataset.ch;
+    ta.focus();
+    ta.setRangeText(ch, ta.selectionStart, ta.selectionEnd, "end");
+    ta.dispatchEvent(new Event("input"));
+  });
+  return bar;
 }
 
 function render() { fillLeft($("#leftPage"), spread); fillRight($("#rightPage"), spread); }
