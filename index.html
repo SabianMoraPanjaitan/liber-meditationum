@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liber Meditationum</title>
+<meta name="theme-color" content="#2b1a10">
+<meta name="description" content="A Catholic reflection journal for learning Italian.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="desk">
+  <div class="stage" id="stage">
+    <div class="book closed" id="book">
+
+      <!-- open spread -->
+      <div class="spread" id="spread">
+        <section class="page left" id="leftPage"></section>
+        <section class="page right" id="rightPage"></section>
+        <div class="gutter"></div>
+      </div>
+
+      <!-- front cover (sits on the right half, swings open to the left) -->
+      <button class="cover" id="cover" aria-label="Apri il libro (open the book)">
+        <div class="cover-front">
+          <img src="assets/cover.webp" alt="">
+          <div class="cover-title">
+            <div class="gilt big">LIBER MEDITATIONUM</div>
+            <div class="gilt small" id="coverYear">MMXXVI</div>
+          </div>
+          <div class="cover-hint">tocca per aprire</div>
+        </div>
+        <div class="cover-back"></div>
+      </button>
+
+      <div class="leaf" id="leaf"><div class="leaf-front"></div><div class="leaf-back"></div></div>
+    </div>
+  </div>
+
+  <nav class="toolbar" id="toolbar" aria-label="Book controls">
+    <button data-act="close" title="Chiudi il libro (close the book)">✠ Chiudi</button>
+    <button data-act="index" title="Indice (contents)">Indice</button>
+    <button data-act="prev" title="Pagina precedente" aria-label="Previous page">‹</button>
+    <button data-act="today" title="Oggi (today)">Oggi</button>
+    <button data-act="next" title="Pagina seguente" aria-label="Next page">›</button>
+    <button data-act="mobileSide" class="only-mobile" id="sideBtn" title="Switch page">Correzioni</button>
+    <span class="sep"></span>
+    <button data-act="export" title="Save a backup file of the whole book">Esporta</button>
+    <button data-act="import" title="Load a backup file">Importa</button>
+    <button data-act="shared" title="Download the pages you marked to share, as Markdown">Note condivise</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
