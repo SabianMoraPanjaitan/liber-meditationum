@@ -1,7 +1,7 @@
 ﻿// Offline support: app files are cached on install; Google Fonts are cached the first time they load.
-const CACHE = "liber-v4";
+const CACHE = "liber-v5";
 const SHELL = [
-  "./", "index.html", "style.css", "app.js", "manifest.json",
+  "./", "index.html", "style.css?v=5", "app.js?v=5", "manifest.json", "assets/favicon.ico",
   "assets/cover.webp", "assets/paper.webp", "assets/desk.webp",
   "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png",
 ];
@@ -20,7 +20,7 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin && !isFont) return;
   // network first (so updates arrive), fall back to cache when offline
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req, url.origin === location.origin ? { cache: "no-store" } : {}).then(res => {
       if (res.ok || res.type === "opaque") { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match("index.html")))
